@@ -2,6 +2,11 @@
 
 This file records every substantive correction, false positive caught during verification, and methodological refinement made to `lean-mexican-law`, so readers can audit how numbers changed over time.
 
+## 2026-12-10 — CDMX Civil Code Art. 2448 E Keyed Off the Printed «(SIC)» Numeral
+- **What happened:** In `cdmx-codigo-civil` (edition `2026-08-20`), the unit between art. 2448 D and art. 2448 F was stored as `article:2428-sic-e` / key `2428-sic-e`, copying the printed heading `2428 (SIC) E`. A citation to 2448 E (the one-month deposit cap, three paragraphs) did not resolve. Trailing ` (SIC)` marks are already dropped from other keys; this one sits between the numeral and the letter, so the slug kept it.
+- **What verification showed:** The consolidated heading really is `ARTICULO 2428 (SIC) E` (Poder Judicial CDMX compilation, última reforma G.O. 24 Dec 2025; the same heading is what the SCJN edition captured). The letter series is 2448 A–D, then this article, then 2448 F. The ` (SIC)` marks the numeral 2428.
+- **Fix:** Canonical `unit_id` `article:2448-e` and `article_key` `2448-e`. The `number` field stays `2428 (SIC) E`, so the Level-0 count of articles that still carry a printed «(SIC)» is unchanged (`4999`). `tools/generate.py` rejects the row unless it sits between `2448-d` and `2448-f`. `tools/lint_bill.py` resolves a CDMX citation written `2448 E` or `2428 (SIC) E` to `2448-e`. No citation row in `data/references.csv` pointed at the old key, so reference totals are unchanged.
+
 ## 2026-12-09 — Multi-Apartado Repealed Fractions (False Positive Elimination)
 - **What happened:** The first per-fracción repeal pass flagged `cdmx-codigo-penal` Art. 248 → Art. 224 fr. III as a repealed-fracción defect.
 - **What verification showed:** CDMX Penal Code Art. 224 has multiple *apartados*; fraction `III` was repealed in one *apartado* but remains live in another.

@@ -11,7 +11,7 @@ LAKE="${LAKE:-lake}"
 START_TS=$(date +%s)
 
 echo "[1/5] Building core & Level-2/3 proof modules..."
-CORE_MODS=(MxLaw.Basic MxLaw.Jornada2027 MxLaw.IsrTarifas MxLaw.ImssNomina2026 MxLaw.Resico MxLaw.AguinaldoPtu2026 MxLaw.LiquidacionLft MxLaw.Art54Pluris MxLaw.CffArt81_82 MxLaw.ErrorDeSaltoScjn MxLaw.JurisprudenciaLaboral MxLaw.BillLinter MxLaw.CpeumAuditoria MxLaw.PensionesLss2030 MxLaw.AmparoAuditoria MxLaw.CnppAuditoria MxLaw.ParchesVerificados MxLaw.Mutation MxLaw.SalarioMinimoCascada)
+CORE_MODS=(MxLaw.Basic MxLaw.Jornada2027 MxLaw.IsrTarifas MxLaw.ImssNomina2026 MxLaw.Resico MxLaw.AguinaldoPtu2026 MxLaw.LiquidacionLft MxLaw.Art54Pluris MxLaw.CffArt81_82 MxLaw.ErrorDeSaltoScjn MxLaw.JurisprudenciaLaboral MxLaw.BillLinter MxLaw.CpeumAuditoria MxLaw.PensionesLss2030 MxLaw.AmparoAuditoria MxLaw.CnppAuditoria MxLaw.ParchesVerificados MxLaw.Mutation MxLaw.SalarioMinimoCascada MxLaw.RentaCdmx)
 "$LAKE" build "${CORE_MODS[@]}"
 
 big_mods=()

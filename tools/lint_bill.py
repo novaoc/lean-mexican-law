@@ -104,6 +104,19 @@ def norm_key(raw: str) -> str:
     return s
 
 
+def citation_key(law_id: str, raw: str) -> str:
+    """Citation key for a bill operation or a citation inside proposed text.
+
+    Strips a parenthetical «(SIC)» the way the corpus already does for trailing
+    errata marks, then applies the one numeral erratum whose slug would still
+    miss the article: cdmx-codigo-civil prints 2448 E as «2428 (SIC) E».
+    """
+    key = norm_key(raw).replace("-(sic)", "")
+    if law_id == "cdmx-codigo-civil" and key == "2428-e":
+        return "2448-e"
+    return key
+
+
 def norm_frac(raw: str) -> str:
     return re.sub(r"\s+", " ", raw.strip().upper())
 
@@ -296,7 +309,7 @@ def lint_bill(bill: dict, corpus=None) -> dict:
 
     # Track companion fixes declared in the same bill (e.g. updating a citing article)
     modified_sites = {
-        (op["law_id"], f"article:{norm_key(op['article_key'])}")
+        (op["law_id"], f"article:{citation_key(op['law_id'], op['article_key'])}")
         for op in bill["operations"]
         if op["op"] in ("modify_article", "repeal_article")
     }
@@ -308,7 +321,7 @@ def lint_bill(bill: dict, corpus=None) -> dict:
             raise ValueError(f"Operation #{idx}: unknown law_id '{lid}' (not in {len(laws)}-law corpus)")
 
         if kind == "repeal_article":
-            key = norm_key(op["article_key"])
+            key = citation_key(lid, op["article_key"])
             for r in refs_by_target.get((lid, key), []):
                 citing_u = unit_by_id.get((r["law_id"], r["unit_id"]))
                 if citing_u and citing_u["is_repealed"]:
@@ -332,7 +345,7 @@ def lint_bill(bill: dict, corpus=None) -> dict:
                 })
 
         elif kind == "repeal_fraccion":
-            key = norm_key(op["article_key"])
+            key = citation_key(lid, op["article_key"])
             frac = norm_frac(op["fraccion"])
             for r in refs_by_target.get((lid, key), []):
                 if frac not in [norm_frac(f) for f in r["cited_fracciones"]]:
@@ -360,7 +373,7 @@ def lint_bill(bill: dict, corpus=None) -> dict:
                 })
 
         elif kind in ("add_article", "modify_article", "add_fraccion"):
-            key = norm_key(op["article_key"])
+            key = citation_key(lid, op["article_key"])
             if kind == "add_article" and (lid, key) in units:
                 findings.append({
                     "severity": "error",
@@ -419,7 +432,7 @@ def lint_bill(bill: dict, corpus=None) -> dict:
                 # 4. Check internal citations in proposed text
                 for m in FRAC_CITE_RE.finditer(text):
                     cf = norm_frac(m.group(1))
-                    ck = norm_key(m.group(2))
+                    ck = citation_key(lid, m.group(2))
                     targets = units.get((lid, ck), [])
                     if not targets:
                         findings.append({
@@ -471,7 +484,7 @@ def lint_bill(bill: dict, corpus=None) -> dict:
                                 "summary": f"La redacción propuesta cita la fracción inexistente {cf} del art. {ck} en {lid}.",
                             })
                 for m in ART_CITE_RE.finditer(text):
-                    ck = norm_key(m.group(1))
+                    ck = citation_key(lid, m.group(1))
                     targets = units.get((lid, ck), [])
                     if not targets:
                         findings.append({

@@ -107,6 +107,20 @@ for row in read("units"):
 for group in units_by_law.values():
     for kind in group:
         group[kind].sort(key=lambda r: int(r["ordinal"]))
+
+# Printed heading "2428 (SIC) E" in the 2026-08-20 SCJN edition of cdmx-codigo-civil
+# sits between 2448 D and 2448 F (three paragraphs: payment, receipts, one-month deposit).
+# The «(SIC)» marks the numeral. The citation key is 2448-e; the printed number stays
+# on the row so the Level-0 «(SIC)» census still counts the erratum. See CORRECTIONS.md.
+cdmx_articles = units_by_law["cdmx-codigo-civil"]["article"]
+cdmx_keys = [a["article_key"] for a in cdmx_articles]
+art_2448_e = next(a for a in cdmx_articles if a["article_key"] == "2448-e")
+idx_2448_e = cdmx_keys.index("2448-e")
+assert art_2448_e["unit_id"] == "article:2448-e", art_2448_e
+assert art_2448_e["number"] == "2428 (SIC) E", art_2448_e
+assert art_2448_e["paragraphs"] == "3" and art_2448_e["is_repealed"] == "false", art_2448_e
+assert cdmx_keys[idx_2448_e - 1] == "2448-d" and cdmx_keys[idx_2448_e + 1] == "2448-f", cdmx_keys[idx_2448_e - 1:idx_2448_e + 2]
+assert "2428-sic-e" not in cdmx_keys
 refs_by_target = defaultdict(list)
 for row in read("references"):
     refs_by_target[row["target_law_id"]].append(row)
@@ -282,7 +296,7 @@ for law, name in zip(laws, names):
     totals["missing_fracciones"] += len(missing_fracs)
     totals["duplicate_keys"] += len(duplicates)
 
-handwritten_modules = ["MxLaw.Basic", "MxLaw.Jornada2027", "MxLaw.IsrTarifas", "MxLaw.ImssNomina2026", "MxLaw.Resico", "MxLaw.AguinaldoPtu2026", "MxLaw.LiquidacionLft", "MxLaw.Art54Pluris", "MxLaw.CffArt81_82", "MxLaw.ErrorDeSaltoScjn", "MxLaw.JurisprudenciaLaboral", "MxLaw.BillLinter", "MxLaw.CpeumAuditoria", "MxLaw.PensionesLss2030", "MxLaw.AmparoAuditoria", "MxLaw.CnppAuditoria", "MxLaw.ParchesVerificados", "MxLaw.Mutation", "MxLaw.SalarioMinimoCascada"]
+handwritten_modules = ["MxLaw.Basic", "MxLaw.Jornada2027", "MxLaw.IsrTarifas", "MxLaw.ImssNomina2026", "MxLaw.Resico", "MxLaw.AguinaldoPtu2026", "MxLaw.LiquidacionLft", "MxLaw.Art54Pluris", "MxLaw.CffArt81_82", "MxLaw.ErrorDeSaltoScjn", "MxLaw.JurisprudenciaLaboral", "MxLaw.BillLinter", "MxLaw.CpeumAuditoria", "MxLaw.PensionesLss2030", "MxLaw.AmparoAuditoria", "MxLaw.CnppAuditoria", "MxLaw.ParchesVerificados", "MxLaw.Mutation", "MxLaw.SalarioMinimoCascada", "MxLaw.RentaCdmx"]
 root_imports = [f"import {m}" for m in handwritten_modules] + [f"import MxLaw.Gen.{n}" for n in names]
 (root / "MxLaw.lean").write_text("\n".join(root_imports) + "\n", "utf8")
 

@@ -23,7 +23,7 @@ SITE_DIR.mkdir(parents=True, exist_ok=True)
 def parse_audited_theorems():
     audit_src = (ROOT / "Audit.lean").read_text("utf8")
     names = re.findall(r"^#print axioms (MxLaw\.\S+)$", audit_src, re.M)
-    assert len(names) == core.AUDIT_THEOREMS == 77, len(names)
+    assert len(names) == core.AUDIT_THEOREMS == 83, len(names)
     line_cache = {}
     out = []
     for full_name in names:
