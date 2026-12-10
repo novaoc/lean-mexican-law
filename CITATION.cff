@@ -10,8 +10,8 @@ url: "https://radar-normativo.com.mx/"
 abstract: >-
   Machine-checked structural index of 758 Mexican federal and state statutes (247,266 articles,
   64,410 verified intra-law and cross-law citations, AST hierarchy paths, and 6,399 statutory
-  definitions) paired with 19 formal Lean 4 proof modules covering fiscal, labor, pension,
-  electoral, constitutional, amparo, criminal-procedure, minimum-wage, and legislative bill-linting properties.
+  definitions) paired with 20 formal Lean 4 proof modules covering fiscal, labor, pension,
+  electoral, constitutional, amparo, criminal-procedure, minimum-wage, CDMX housing-rent, and legislative bill-linting properties.
 keywords:
   - Lean 4
   - formal verification

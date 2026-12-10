@@ -19,8 +19,8 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | Confirmed gazette duplicate article keys | **36** across **18** state laws |
 | Active *salario mínimo* articles classified | **938** across **260** laws |
 | Verified legislative proposals (`hygiene` + `alternatives`) | **25** (15 + 10) |
-| Total Lean modules (`hand-written` + `per-law`) | **777** (19 + 758) |
-| Axiom-audited theorems (`Audit.lean`) | **77** (standard axioms only) |
+| Total Lean modules (`hand-written` + `per-law`) | **778** (20 + 758) |
+| Axiom-audited theorems (`Audit.lean`) | **83** (standard axioms only) |
 
 ## Key Machine-Checked Monetary & Structural Figures
 
@@ -33,7 +33,7 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | CPEUM art. 54 coalition vs. party seats | [/#art54](https://radar-normativo.com.mx/#art54) | `334` seats vs. `310` cap (`+24`) |
 | CFF art. 82 orphan sanctions (repealed `2013`) | [/#cff](https://radar-normativo.com.mx/#cff) | `2` fines still updated in RMF `2026` |
 
-## Audited Lean 4 Theorems (77)
+## Audited Lean 4 Theorems (83)
 
 | # | Module | Theorem | Source |
 | ---: | --- | --- | --- |
@@ -114,5 +114,11 @@ Generated deterministically from [site/site-data.json](site/site-data.json) by `
 | 75 | `MxLaw.SalarioMinimoCascada` | `prevision_social_uma_erosion_2026` | [MxLaw/SalarioMinimoCascada.lean#L237](MxLaw/SalarioMinimoCascada.lean#L237) |
 | 76 | `MxLaw.SalarioMinimoCascada` | `workplace_death_indemnity_2026_general_vs_zlfn` | [MxLaw/SalarioMinimoCascada.lean#L267](MxLaw/SalarioMinimoCascada.lean#L267) |
 | 77 | `MxLaw.SalarioMinimoCascada` | `smg_plus_one_cent_quadruple_shock_2026` | [MxLaw/SalarioMinimoCascada.lean#L346](MxLaw/SalarioMinimoCascada.lean#L346) |
+| 78 | `MxLaw.RentaCdmx` | `tope_2448d_sound_and_monotone` | [MxLaw/RentaCdmx.lean#L100](MxLaw/RentaCdmx.lean#L100) |
+| 79 | `MxLaw.RentaCdmx` | `second_increase_exceeds_single_annual_cap` | [MxLaw/RentaCdmx.lean#L115](MxLaw/RentaCdmx.lean#L115) |
+| 80 | `MxLaw.RentaCdmx` | `reported_2026_second_step` | [MxLaw/RentaCdmx.lean#L127](MxLaw/RentaCdmx.lean#L127) |
+| 81 | `MxLaw.RentaCdmx` | `tenant_change_does_not_inherit_cap` | [MxLaw/RentaCdmx.lean#L174](MxLaw/RentaCdmx.lean#L174) |
+| 82 | `MxLaw.RentaCdmx` | `deposit_tracks_capped_rent` | [MxLaw/RentaCdmx.lean#L190](MxLaw/RentaCdmx.lean#L190) |
+| 83 | `MxLaw.RentaCdmx` | `registry_outer_deadline` | [MxLaw/RentaCdmx.lean#L277](MxLaw/RentaCdmx.lean#L277) |
 
 > **Not legal advice:** Nothing in this repository constitutes legal, tax, labor, or compliance advice, nor an official determination of *vigencia*.

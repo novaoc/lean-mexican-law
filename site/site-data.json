@@ -35,11 +35,11 @@
     "defect_cards_repealed": 62,
     "defect_cards_missing": 30,
     "instruments_with_defects": 92,
-    "lean_modules_total": 777,
-    "hand_modules": 19,
-    "formal_modules": 17,
+    "lean_modules_total": 778,
+    "hand_modules": 20,
+    "formal_modules": 18,
     "mutation_tests": 8,
-    "audited_theorems": 77,
+    "audited_theorems": 83,
     "proposals_total": 25,
     "proposals_hygiene": 15,
     "proposals_alternatives": 10,
@@ -13772,6 +13772,48 @@
       "theorem": "smg_plus_one_cent_quadruple_shock_2026",
       "file": "MxLaw/SalarioMinimoCascada.lean",
       "line": 346
+    },
+    {
+      "full_name": "MxLaw.RentaCdmx.tope_2448d_sound_and_monotone",
+      "module": "RentaCdmx",
+      "theorem": "tope_2448d_sound_and_monotone",
+      "file": "MxLaw/RentaCdmx.lean",
+      "line": 100
+    },
+    {
+      "full_name": "MxLaw.RentaCdmx.second_increase_exceeds_single_annual_cap",
+      "module": "RentaCdmx",
+      "theorem": "second_increase_exceeds_single_annual_cap",
+      "file": "MxLaw/RentaCdmx.lean",
+      "line": 115
+    },
+    {
+      "full_name": "MxLaw.RentaCdmx.reported_2026_second_step",
+      "module": "RentaCdmx",
+      "theorem": "reported_2026_second_step",
+      "file": "MxLaw/RentaCdmx.lean",
+      "line": 127
+    },
+    {
+      "full_name": "MxLaw.RentaCdmx.tenant_change_does_not_inherit_cap",
+      "module": "RentaCdmx",
+      "theorem": "tenant_change_does_not_inherit_cap",
+      "file": "MxLaw/RentaCdmx.lean",
+      "line": 174
+    },
+    {
+      "full_name": "MxLaw.RentaCdmx.deposit_tracks_capped_rent",
+      "module": "RentaCdmx",
+      "theorem": "deposit_tracks_capped_rent",
+      "file": "MxLaw/RentaCdmx.lean",
+      "line": 190
+    },
+    {
+      "full_name": "MxLaw.RentaCdmx.registry_outer_deadline",
+      "module": "RentaCdmx",
+      "theorem": "registry_outer_deadline",
+      "file": "MxLaw/RentaCdmx.lean",
+      "line": 277
     }
   ],
   "editorial_scalars": {

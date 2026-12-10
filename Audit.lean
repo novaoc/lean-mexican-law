@@ -17,11 +17,12 @@ import MxLaw.CnppAuditoria
 import MxLaw.ParchesVerificados
 import MxLaw.Mutation
 import MxLaw.SalarioMinimoCascada
+import MxLaw.RentaCdmx
 
 /-!
 # Audit.lean — Automated Axiom Audit for All Formal Lean 4 Proof Modules
 
-Prints the exact axioms underlying headline theorems across all 18 formal modules.
+Prints the exact axioms underlying headline theorems across all 19 formal modules.
 `tools/audit.sh` runs `lake env lean Audit.lean` and fails if any axiom outside Lean's
 three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 -/
@@ -126,3 +127,11 @@ three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears.
 #print axioms MxLaw.SalarioMinimoCascada.prevision_social_uma_erosion_2026
 #print axioms MxLaw.SalarioMinimoCascada.workplace_death_indemnity_2026_general_vs_zlfn
 #print axioms MxLaw.SalarioMinimoCascada.smg_plus_one_cent_quadruple_shock_2026
+
+-- 6. CDMX housing-lease cap, deposit, and registry (Gaceta Oficial 28 Aug 2024)
+#print axioms MxLaw.RentaCdmx.tope_2448d_sound_and_monotone
+#print axioms MxLaw.RentaCdmx.second_increase_exceeds_single_annual_cap
+#print axioms MxLaw.RentaCdmx.reported_2026_second_step
+#print axioms MxLaw.RentaCdmx.tenant_change_does_not_inherit_cap
+#print axioms MxLaw.RentaCdmx.deposit_tracks_capped_rent
+#print axioms MxLaw.RentaCdmx.registry_outer_deadline

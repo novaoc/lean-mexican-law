@@ -6,7 +6,7 @@
 >
 > **Work in progress:** Corrections, issues, and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our public [CORRECTIONS.md](CORRECTIONS.md) log.
 
-Machine-checked **structural compilation of 758 Mexican federal and state statutes** paired with **19 formal Lean 4 proof modules** (core Lean 4.36.0 only — no Mathlib, zero `sorry`, zero `native_decide`, standard axioms only, checked automatically via [Audit.lean](Audit.lean) and [tools/audit.sh](tools/audit.sh)).
+Machine-checked **structural compilation of 758 Mexican federal and state statutes** paired with **20 formal Lean 4 proof modules** (core Lean 4.36.0 only — no Mathlib, zero `sorry`, zero `native_decide`, standard axioms only, checked automatically via [Audit.lean](Audit.lean) and [tools/audit.sh](tools/audit.sh)).
 
 ---
 
@@ -19,7 +19,7 @@ Machine-checked **structural compilation of 758 Mexican federal and state statut
 | **Kernel-verified citations** | **64,410** (**49,518** intra-law + **14,892** cross-law) + **12,032** fracción checks (`41` Apartado-qualified units) | [data/references.csv](data/references.csv) |
 | **Confirmed live citation defects** | **224** across **101 families** (`222` verified citations + `2` CFF Art. 82 orphan sanctions; **0 unverified cross-law rows**) | [faults/confirmed_defects.csv](faults/confirmed_defects.csv) |
 | **Other structural audits** | **36** confirmed gazette duplicate article keys · **938** active *salario mínimo* articles classified across `260` laws (`108` genuinely moving with CONASAMI, `99` SMG/UMA tax & social caps, `475` obsolete fines) · **520** active articles citing `16` abrogated federal laws · **162** live abolished-organ refs (`79` laws) | [reviews/](reviews/) |
-| **Formal proof modules** | **19** modules (`MxLaw.Basic`, `17` statutory/jurisprudence/linter/audit/patch modules, `MxLaw.Mutation`) + **758** per-law modules (**777 total**) | [MxLaw/](MxLaw/) |
+| **Formal proof modules** | **20** modules (`MxLaw.Basic`, `18` statutory/jurisprudence/linter/audit/patch modules, `MxLaw.Mutation`) + **758** per-law modules (**778 total**) | [MxLaw/](MxLaw/) |
 
 ---
 
@@ -36,10 +36,11 @@ Machine-checked **structural compilation of 758 Mexican federal and state statut
 | **Ley de Amparo (272/272 arts.)** | Constitutional Litigation | Art. 126 (*de plano*) vs. Art. 127 (*incidente*) extradition antinomy; Art. 158 cites `Título Quinto` (Fines) instead of `Título Tercero` (Compliance); Art. 254 unitless fine. | [AmparoAuditoria.lean](MxLaw/AmparoAuditoria.lean) |
 | **2027–2030 Workweek Transition** | CPEUM 123-A & LFT Arts. 58–68 | Two literal readings of LFT Art. 68 ¶2 diverge in overtime pay during 2027–2029 and **provably converge in 2030** (`∀ w r`). | [Jornada2027.lean](MxLaw/Jornada2027.lean) |
 | **Verified Before/After Patches** | 25 legislative proposals | Separates **15 unambiguous hygiene diffs** from **10 multi-option policy designs**, proving linear phase-outs & marginal brackets eliminate every payroll/RESICO cliff (`∀ g`). | [ParchesVerificados.lean](MxLaw/ParchesVerificados.lean) |
+| **CDMX housing rent (2024)** | CCDF Arts. 2448 C–F | Annual increase ≤ prior-year Banxico inflation, once; a second capped step exceeds it; a new tenant's `cantidad pactada` is not capped by the previous rent; deposit ≤ one month; registry outer transitory deadline **120** days. Reported 2026 example: **3.69%**. | [RentaCdmx.lean](MxLaw/RentaCdmx.lean) |
 
 ---
 
-## Formal Lean 4 Modules (19)
+## Formal Lean 4 Modules (20)
 
 | Module | Topic | Key Machine-Checked Result |
 | --- | --- | --- |
@@ -62,6 +63,7 @@ Machine-checked **structural compilation of 758 Mexican federal and state statut
 | [AmparoAuditoria.lean](MxLaw/AmparoAuditoria.lean) | 272-article Amparo audit | 5 zero-axiom theorems: Art. 126/127 extradition, Art. 158 wrong Title, Art. 88/129 shifts, Art. 254. |
 | [CnppAuditoria.lean](MxLaw/CnppAuditoria.lean) | 490-article CNPP audit | 7 theorems: Art. 476 disjoint windows, Art. 82/87 clash, Art. 417 & Art. 240 polarity flips. |
 | [ParchesVerificados.lean](MxLaw/ParchesVerificados.lean) | Verified Before/After patches | 11 theorems proving proposed phase-outs, marginal tables, and structural fixes eliminate each bug. |
+| [RentaCdmx.lean](MxLaw/RentaCdmx.lean) | CDMX Arts. 2448 C–F rent rules | Inflation cap sound & monotone, once-a-year vs. a second step, tenant-change edge, one-month deposit, 30+90 registry. |
 
 ---
 
@@ -85,13 +87,13 @@ Lean proves *exactly* what is written in each theorem, nothing more:
 Requires [elan](https://github.com/leanprover/elan) (pins `leanprover/lean4:v4.36.0`) and Python 3.11+ (stdlib only, no pip installs, no Mathlib).
 
 ```bash
-# 1. Build core + all 19 formal proof modules (~10 s)
+# 1. Build core + all 20 formal proof modules (~10 s)
 lake build MxLaw.Basic MxLaw.Jornada2027 MxLaw.IsrTarifas MxLaw.ImssNomina2026 \
   MxLaw.Resico MxLaw.AguinaldoPtu2026 MxLaw.LiquidacionLft MxLaw.Art54Pluris \
   MxLaw.CffArt81_82 MxLaw.ErrorDeSaltoScjn MxLaw.JurisprudenciaLaboral \
   MxLaw.BillLinter MxLaw.CpeumAuditoria MxLaw.PensionesLss2030 \
   MxLaw.AmparoAuditoria MxLaw.CnppAuditoria MxLaw.ParchesVerificados \
-  MxLaw.Mutation MxLaw.SalarioMinimoCascada
+  MxLaw.Mutation MxLaw.SalarioMinimoCascada MxLaw.RentaCdmx
 
 # 2. Run the automated axiom & trust-minimization audit (#print axioms)
 bash tools/audit.sh
@@ -106,7 +108,7 @@ python3 tools/export_site_data.py
 python3 tools/build_pages_redirect.py
 python3 tools/check_site_agreement.py
 
-# 5. Optional: RAM-safe tiered kernel rebuild of all 777 modules (16 GB RAM laptop)
+# 5. Optional: RAM-safe tiered kernel rebuild of all 778 modules (16 GB RAM laptop)
 ./tools/build_all.sh 1 2 3
 ```
 
@@ -114,7 +116,7 @@ python3 tools/check_site_agreement.py
 
 ## Repository Layout
 
-- `MxLaw/` — 19 hand-written Lean 4 modules + `MxLaw/Gen/` (758 generated per-law modules)
+- `MxLaw/` — 20 hand-written Lean 4 modules + `MxLaw/Gen/` (758 generated per-law modules)
 - `Audit.lean` & `tools/audit.sh` — automated `#print axioms` verification gate
 - `site/site-data.json` & `FINDINGS.md` — theorem-verified JSON contract and plain Markdown findings table
 - `data/` — pinned CSV exports (`laws.csv`, `units.csv`, `references.csv`, `definitions.csv`, `provenance.json`)
